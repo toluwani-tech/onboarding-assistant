@@ -1,0 +1,39 @@
+# Runs every test on GitHub's computers after each change.
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+        working-directory: devdb
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest
+      - run: docker build -t backend .
+      - name: The language model is inside the image
+        run: docker run --rm --network none backend python -c "from app.embeddings import embed_question; print(len(embed_question('hi')))"
+      - name: The container starts and answers
+        run: |
+          docker run -d --name backend -p 8100:8100 --memory 512m -e SUPABASE_URL=http://localhost:1 \
+            -e APP_DATABASE_URL=postgresql://nobody@localhost:1/none backend
+          for i in $(seq 30); do curl -fs localhost:8100/api/health && exit 0; sleep 1; done
+          docker logs backend; exit 1
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

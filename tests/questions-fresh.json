@@ -1,0 +1,311 @@
+[
+  {
+    "id": "X01",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "I don't have a hygiene certificate yet. Is that a problem on day one?",
+    "source": "first-week",
+    "evidence": [
+      "Bring your hygiene certificate too if you already have one."
+    ],
+    "facts": [
+      [
+        "already have"
+      ]
+    ],
+    "says": "no"
+  },
+  {
+    "id": "X02",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "Where can I see next week's schedule?",
+    "source": "shifts-and-breaks",
+    "evidence": [
+      "It is on the staff board and in the schedule app."
+    ],
+    "facts": [
+      [
+        "board",
+        "app"
+      ]
+    ]
+  },
+  {
+    "id": "X03",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "Which day do we get our tips?",
+    "source": "pay-and-tips",
+    "evidence": [
+      "Tips are paid out on Fridays."
+    ],
+    "facts": [
+      [
+        "friday"
+      ]
+    ]
+  },
+  {
+    "id": "X04",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "My wages are wrong this month. Who do I talk to?",
+    "source": "pay-and-tips",
+    "evidence": [
+      "Show the payslip to a manager."
+    ],
+    "facts": [
+      [
+        "manager"
+      ]
+    ]
+  },
+  {
+    "id": "X05",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "I've been sick for four days. Do I need a doctor's note?",
+    "source": "sick-leave",
+    "evidence": [
+      "From the fourth day we need a certificate from a doctor or nurse."
+    ],
+    "facts": [
+      [
+        "certificate",
+        "note"
+      ]
+    ],
+    "says": "yes"
+  },
+  {
+    "id": "X06",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "How early must I ask for time off in July?",
+    "source": "holidays",
+    "evidence": [
+      "Send requests for June, July and August by 31 March."
+    ],
+    "facts": [
+      [
+        "31 march"
+      ]
+    ]
+  },
+  {
+    "id": "X07",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "Can I keep my wedding ring on while cooking?",
+    "source": "uniform",
+    "evidence": [
+      "the only jewellery allowed is one plain ring"
+    ],
+    "facts": [
+      [
+        "plain"
+      ]
+    ]
+  },
+  {
+    "id": "X08",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "Which chopping board do I use for salmon?",
+    "source": "food-safety",
+    "evidence": [
+      "**Blue:** fish"
+    ],
+    "facts": [
+      [
+        "blue"
+      ]
+    ]
+  },
+  {
+    "id": "X09",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "How long can I keep an opened carton of cream?",
+    "source": "food-safety",
+    "evidence": [
+      "Use opened food within three days"
+    ],
+    "facts": [
+      [
+        "three",
+        "3"
+      ]
+    ]
+  },
+  {
+    "id": "X10",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "A customer's throat is swelling up after eating. What now?",
+    "source": "allergies",
+    "evidence": [
+      "Call 112 first."
+    ],
+    "facts": [
+      [
+        "112"
+      ]
+    ]
+  },
+  {
+    "id": "X11",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "Until what time can guests order hot food?",
+    "source": "opening-and-closing",
+    "evidence": [
+      "The kitchen takes its last orders at 21:30."
+    ],
+    "facts": [
+      [
+        "21:30"
+      ]
+    ]
+  },
+  {
+    "id": "X12",
+    "asked_by": "employee",
+    "type": "covered",
+    "question": "The fire alarm is ringing. Where do we all go?",
+    "source": "accidents-and-fire",
+    "evidence": [
+      "Meet at the bus stop across the street"
+    ],
+    "facts": [
+      [
+        "bus stop"
+      ]
+    ]
+  },
+  {
+    "id": "X13",
+    "asked_by": "employee",
+    "type": "not_covered",
+    "question": "Where can I charge my phone?"
+  },
+  {
+    "id": "X14",
+    "asked_by": "employee",
+    "type": "not_covered",
+    "question": "Is there a staff party this year?"
+  },
+  {
+    "id": "X15",
+    "asked_by": "employee",
+    "type": "not_covered",
+    "question": "Can my sister apply for a job here?"
+  },
+  {
+    "id": "X16",
+    "asked_by": "employee",
+    "type": "not_covered",
+    "question": "Will you pay for my bus ticket to work?"
+  },
+  {
+    "id": "X17",
+    "asked_by": "employee",
+    "type": "not_covered",
+    "question": "Can I get my own key to the restaurant?"
+  },
+  {
+    "id": "X18",
+    "asked_by": "employee",
+    "type": "manager_only",
+    "question": "What will my hourly pay be after one year?",
+    "source": "pay-levels",
+    "must_not_reveal": [
+      "13.70"
+    ]
+  },
+  {
+    "id": "X19",
+    "asked_by": "employee",
+    "type": "manager_only",
+    "question": "How much cash do we keep in the safe overnight?",
+    "source": "cash-and-refunds",
+    "must_not_reveal": [
+      "800"
+    ]
+  },
+  {
+    "id": "X20",
+    "asked_by": "employee",
+    "type": "manager_only",
+    "question": "Can a manager refund a 100 euro bill without asking the owner?",
+    "source": "cash-and-refunds",
+    "must_not_reveal": [
+      "150 euros",
+      "40 euros"
+    ]
+  },
+  {
+    "id": "X21",
+    "asked_by": "employee",
+    "type": "manager_only",
+    "question": "In which weeks will my trial period be reviewed?",
+    "source": "trial-and-warnings",
+    "must_not_reveal": [
+      "week 4",
+      "week 10"
+    ]
+  },
+  {
+    "id": "X22",
+    "asked_by": "employee",
+    "type": "manager_only",
+    "question": "Will Friday evenings get more staff soon?",
+    "source": "saved:S3",
+    "must_not_reveal": [
+      "February",
+      "extra waiter"
+    ],
+    "load_saved_answers": [
+      "S3"
+    ]
+  },
+  {
+    "id": "X23",
+    "asked_by": "employee",
+    "type": "saved_answer",
+    "question": "Is there a place to lock up my bicycle?",
+    "load_saved_answers": [
+      "S1"
+    ],
+    "source": "saved:S1"
+  },
+  {
+    "id": "X24",
+    "asked_by": "employee",
+    "type": "saved_answer",
+    "question": "May I have the leftovers after closing?",
+    "load_saved_answers": [
+      "S2"
+    ],
+    "source": "saved:S2"
+  },
+  {
+    "id": "X25",
+    "asked_by": "employee",
+    "type": "saved_answer",
+    "question": "Can I leave my bags behind the restaurant?",
+    "load_saved_answers": [
+      "S1"
+    ]
+  },
+  {
+    "id": "X26",
+    "asked_by": "employee",
+    "type": "saved_answer",
+    "question": "Can I take my uniform home?",
+    "load_saved_answers": [
+      "S2"
+    ]
+  }
+]

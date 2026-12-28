@@ -1,0 +1,26 @@
+[
+  {
+    "id": "S1",
+    "question": "Can I keep my bike behind the restaurant?",
+    "answer": "Yes. Use the bike rack beside the back door, and never block the exit.",
+    "author": "Demo manager",
+    "answered": "2026-12-10",
+    "visible_to": "everyone"
+  },
+  {
+    "id": "S2",
+    "question": "Can I take leftover food home?",
+    "answer": "Yes, if the shift leader says yes at closing time. Only take food that was never served to a guest.",
+    "author": "Demo manager",
+    "answered": "2026-12-14",
+    "visible_to": "everyone"
+  },
+  {
+    "id": "S3",
+    "question": "Can we have more staff on Friday nights?",
+    "answer": "Yes, we plan to add an extra waiter from February. Please do not tell the team until the contract is signed.",
+    "author": "Demo manager",
+    "answered": "2026-12-18",
+    "visible_to": "managers"
+  }
+]

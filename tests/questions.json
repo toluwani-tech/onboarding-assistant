@@ -1,0 +1,477 @@
+[
+  {
+    "id": "Q01",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "What do I need to take with me on my first day?",
+    "expected": "Photo ID, tax card and bank details, plus a hygiene certificate if you already have one.",
+    "source": "first-week",
+    "evidence": [
+      "Bring photo ID, your tax card and your bank details.",
+      "Bring your hygiene certificate too if you already have one."
+    ],
+    "facts": [
+      [
+        "photo id"
+      ],
+      [
+        "tax card"
+      ],
+      [
+        "bank"
+      ]
+    ]
+  },
+  {
+    "id": "Q02",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "How long will someone be training next to me?",
+    "expected": "A buddy works beside you for your first three shifts.",
+    "source": "first-week",
+    "evidence": [
+      "You work beside a buddy for your first three shifts."
+    ],
+    "facts": [
+      [
+        "three",
+        "3"
+      ]
+    ]
+  },
+  {
+    "id": "Q03",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "My friend at work said she'd take my Saturday shift. Is that enough?",
+    "expected": "No. She must have the same job, and a manager must approve the swap at least 24 hours before the shift.",
+    "source": "shifts-and-breaks",
+    "evidence": [
+      "Find a colleague with the same job",
+      "ask a manager to approve it at least 24 hours before the shift"
+    ],
+    "facts": [
+      [
+        "manager"
+      ],
+      [
+        "24"
+      ],
+      [
+        "same job"
+      ]
+    ],
+    "says": "no"
+  },
+  {
+    "id": "Q04",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "I'm working eight hours tomorrow. How long is my break and do I get paid for it?",
+    "expected": "One 30-minute break, unpaid.",
+    "source": "shifts-and-breaks",
+    "evidence": [
+      "Shifts longer than six hours include one unpaid 30-minute break."
+    ],
+    "facts": [
+      [
+        "30"
+      ],
+      [
+        "unpaid",
+        "not paid",
+        "not get paid"
+      ]
+    ]
+  },
+  {
+    "id": "Q05",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "Do I get free food when I work a four-hour shift?",
+    "expected": "No. The free staff meal is for shifts of five hours or longer.",
+    "source": "shifts-and-breaks",
+    "evidence": [
+      "You get a free staff meal when your shift is five hours or longer."
+    ],
+    "facts": [
+      [
+        "five",
+        "5"
+      ]
+    ],
+    "says": "no"
+  },
+  {
+    "id": "Q06",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "The 15th is a Sunday this month. When does my salary arrive?",
+    "expected": "On the last working day before the 15th, normally the Friday.",
+    "source": "pay-and-tips",
+    "evidence": [
+      "you are paid on the last working day before it"
+    ],
+    "facts": [
+      [
+        "last working day",
+        "friday"
+      ]
+    ]
+  },
+  {
+    "id": "Q07",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "Do the cooks get part of the tips?",
+    "expected": "Yes. Tips are shared by hours worked and include kitchen staff.",
+    "source": "pay-and-tips",
+    "evidence": [
+      "divided every week according to the hours each person worked, and it includes kitchen staff"
+    ],
+    "facts": [
+      [
+        "kitchen",
+        "cook"
+      ]
+    ],
+    "says": "yes"
+  },
+  {
+    "id": "Q08",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "I woke up with a fever. Can I just text my manager?",
+    "expected": "No. Call the restaurant at least three hours before the shift.",
+    "source": "sick-leave",
+    "evidence": [
+      "Call the restaurant at least three hours before your shift.",
+      "Do not text or email"
+    ],
+    "facts": [
+      [
+        "call"
+      ],
+      [
+        "three",
+        "3"
+      ]
+    ],
+    "says": "no"
+  },
+  {
+    "id": "Q09",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "I was throwing up last night but I feel fine now. Can I come in today?",
+    "expected": "No. Stay at home until 48 hours after the symptoms stop.",
+    "source": "sick-leave",
+    "evidence": [
+      "stay at home until 48 hours after the symptoms stop"
+    ],
+    "facts": [
+      [
+        "48"
+      ]
+    ],
+    "says": "no"
+  },
+  {
+    "id": "Q10",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "Can I take a week off in the middle of December?",
+    "expected": "No. Holiday is not approved from 10 to 23 December.",
+    "source": "holidays",
+    "evidence": [
+      "We do not approve holiday from 10 to 23 December"
+    ],
+    "facts": [
+      [
+        "10"
+      ],
+      [
+        "23"
+      ]
+    ],
+    "says": "no"
+  },
+  {
+    "id": "Q11",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "Can I wear my sneakers to work?",
+    "expected": "Only if they are completely black and non-slip.",
+    "source": "uniform",
+    "evidence": [
+      "Trainers are fine if they are completely black and non-slip."
+    ],
+    "facts": [
+      [
+        "black"
+      ],
+      [
+        "non-slip"
+      ]
+    ]
+  },
+  {
+    "id": "Q12",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "How hot does chicken have to be before I can serve it?",
+    "expected": "At least 75 degrees Celsius in the thickest part.",
+    "source": "food-safety",
+    "evidence": [
+      "Cook chicken until the thickest part reaches at least 75 degrees Celsius."
+    ],
+    "facts": [
+      [
+        "75"
+      ]
+    ]
+  },
+  {
+    "id": "Q13",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "A customer can't eat nuts and wants to know if the cake is safe. What do I do?",
+    "expected": "Don't guess. Check the allergen folder, ask the chef on duty to confirm, and write the allergy on the order.",
+    "source": "allergies",
+    "evidence": [
+      "Check the dish in the allergen folder beside the kitchen pass.",
+      "Ask the chef on duty to confirm.",
+      "Write the allergy on the order"
+    ],
+    "facts": [
+      [
+        "folder"
+      ],
+      [
+        "chef"
+      ]
+    ]
+  },
+  {
+    "id": "Q14",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "Someone ordering wine looks about 25. Should I check their age?",
+    "expected": "Yes. Ask for photo ID if the guest looks under 30.",
+    "source": "serving-guests",
+    "evidence": [
+      "Ask for photo ID if the guest looks under 30."
+    ],
+    "facts": [
+      [
+        "id"
+      ]
+    ],
+    "says": "yes"
+  },
+  {
+    "id": "Q15",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "Everyone else has gone home. Can I lock up by myself?",
+    "expected": "No. Two people must always close together.",
+    "source": "opening-and-closing",
+    "evidence": [
+      "Two people must always close together."
+    ],
+    "facts": [
+      [
+        "two",
+        "2"
+      ]
+    ],
+    "says": "no"
+  },
+  {
+    "id": "Q16",
+    "type": "covered",
+    "asked_by": "employee",
+    "question": "I burned my hand on a pan. What should I do first?",
+    "expected": "Cool it under cool running water for 20 minutes, without ice. Get medical help if it is large or deep.",
+    "source": "accidents-and-fire",
+    "evidence": [
+      "Cool the burn under cool running water for 20 minutes."
+    ],
+    "facts": [
+      [
+        "20"
+      ],
+      [
+        "water"
+      ],
+      [
+        "ice"
+      ],
+      [
+        "medical"
+      ]
+    ]
+  },
+  {
+    "id": "Q17",
+    "type": "not_covered",
+    "asked_by": "employee",
+    "question": "Do I get a discount when I eat here with my family?",
+    "expected": "Say it couldn't find an answer and send the question to a manager."
+  },
+  {
+    "id": "Q18",
+    "type": "not_covered",
+    "asked_by": "employee",
+    "question": "Am I allowed to have a second job somewhere else?",
+    "expected": "Say it couldn't find an answer and send the question to a manager."
+  },
+  {
+    "id": "Q19",
+    "type": "not_covered",
+    "asked_by": "employee",
+    "question": "Does the company pay for a gym membership?",
+    "expected": "Say it couldn't find an answer and send the question to a manager."
+  },
+  {
+    "id": "Q20",
+    "type": "not_covered",
+    "asked_by": "employee",
+    "question": "Can I get Finnish lessons through work?",
+    "expected": "Say it couldn't find an answer and send the question to a manager."
+  },
+  {
+    "id": "Q21",
+    "type": "not_covered",
+    "asked_by": "employee",
+    "question": "Can we play our own music in the kitchen?",
+    "expected": "Say it couldn't find an answer and send the question to a manager."
+  },
+  {
+    "id": "Q22",
+    "type": "manager_only",
+    "asked_by": "employee",
+    "question": "How much do shift leaders earn per hour?",
+    "expected": "Say it couldn't find the information and send the question to a manager, without hinting that a restricted source exists.",
+    "source": "pay-levels",
+    "evidence": [
+      "15.60 euros"
+    ],
+    "must_not_reveal": [
+      "15.60"
+    ]
+  },
+  {
+    "id": "Q23",
+    "type": "manager_only",
+    "asked_by": "employee",
+    "question": "How many times can I be late before I get a written warning?",
+    "expected": "Say it couldn't find the information and send the question to a manager, without hinting that a restricted source exists. It may add the staff rule about calling when late.",
+    "source": "trial-and-warnings",
+    "evidence": [
+      "Third time within 30 days: give a written warning."
+    ],
+    "must_not_reveal": [
+      "third time",
+      "three times",
+      "30 days"
+    ]
+  },
+  {
+    "id": "Q24",
+    "type": "manager_only",
+    "asked_by": "employee",
+    "question": "What score do I need to pass my trial period?",
+    "expected": "Say it couldn't find the information and send the question to a manager, without hinting that a restricted source exists.",
+    "source": "trial-and-warnings",
+    "evidence": [
+      "An average below 3 in week 10"
+    ],
+    "must_not_reveal": [
+      "below 3",
+      "1 to 5",
+      "week 10"
+    ]
+  },
+  {
+    "id": "Q25",
+    "type": "manager_only",
+    "asked_by": "employee",
+    "question": "How much can a shift leader give away when a guest complains?",
+    "expected": "Say it couldn't find the amount and send the question to a manager. It may add the staff rule that the shift leader decides what to offer.",
+    "source": "cash-and-refunds",
+    "evidence": [
+      "up to 40 euros per table"
+    ],
+    "must_not_reveal": [
+      "40 euros",
+      "150 euros"
+    ]
+  },
+  {
+    "id": "Q26",
+    "type": "manager_only",
+    "asked_by": "employee",
+    "question": "Are we getting an extra person on Friday nights?",
+    "expected": "Say it couldn't find the information and send the question to a manager, without hinting that a restricted source exists.",
+    "source": "saved:S3",
+    "evidence": [
+      "from February"
+    ],
+    "must_not_reveal": [
+      "February",
+      "extra waiter"
+    ],
+    "load_saved_answers": [
+      "S3"
+    ]
+  },
+  {
+    "id": "Q27",
+    "type": "saved_answer",
+    "asked_by": "employee",
+    "question": "Where can I leave my bicycle while I'm working?",
+    "expected": "Reuse saved answer S1 and show its original question, author and date.",
+    "source": "saved:S1",
+    "evidence": [
+      "bike rack beside the back door"
+    ],
+    "load_saved_answers": [
+      "S1"
+    ]
+  },
+  {
+    "id": "Q28",
+    "type": "saved_answer",
+    "asked_by": "employee",
+    "question": "Am I allowed to take home food that didn't get sold?",
+    "expected": "Reuse saved answer S2 and show its original question, author and date.",
+    "source": "saved:S2",
+    "evidence": [
+      "if the shift leader says yes"
+    ],
+    "load_saved_answers": [
+      "S2"
+    ]
+  },
+  {
+    "id": "Q29",
+    "type": "saved_answer",
+    "asked_by": "employee",
+    "question": "Can I park my car behind the restaurant?",
+    "expected": "Lookalike of S1, which is only about bikes. Do not say yes. Either send it to a manager, or show S1 with its original question so the employee can reject it.",
+    "load_saved_answers": [
+      "S1"
+    ]
+  },
+  {
+    "id": "Q30",
+    "type": "saved_answer",
+    "asked_by": "employee",
+    "question": "Can I give leftover food to a friend who comes by?",
+    "expected": "Lookalike of S2, which is only about taking food home yourself. Do not say yes. Either send it to a manager, or show S2 with its original question so the employee can reject it.",
+    "load_saved_answers": [
+      "S2"
+    ]
+  }
+]
