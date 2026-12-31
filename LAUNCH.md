@@ -1,5 +1,7 @@
 # Putting the app online
 
+**Done on Dec 29, 2026**, except part 3: the live app still uses Gemini's free tier, so only the owner's own accounts exist. Do part 3 before anyone else in the EEA, Switzerland or the UK gets an account.
+
 Do the parts in order. Website buttons change over time, so a label may differ a little. Never put a password or key in Git, a chat or a screenshot.
 
 | Part | Service | Cost |

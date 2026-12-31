@@ -2,6 +2,8 @@
 
 Version 2 · Dec 28, 2026 · Toluwani
 
+**Status, Dec 31, 2026:** steps 1 to 6 are done, the app is online, and the demo video is made. Still to do: watching 3 to 5 people use it, and making changes.
+
 ## What I'm creating
 
 A web app that answers new employees' questions using their company's own documents. A new hire types a question in plain language and gets an answer with a link to the document it came from.
