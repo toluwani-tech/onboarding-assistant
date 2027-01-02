@@ -7,10 +7,12 @@
 - Choose people who have not seen it. At least one who has worked in a restaurant or a similar job is ideal.
 - Give each their own account named "Tester 1", "Tester 2" and so on. Don't write down real names.
 - Open the app a minute early, so the server is awake.
+- Test one or two people a day. The free AI allowance is about 75 questions a day.
+- An answer usually takes about 5 seconds, and sometimes much longer. Note it if someone thinks the app is broken.
 
 ## Say this
 
-> "Imagine it's your first week at a restaurant called Harbour Spoon. It isn't real. Please think out loud. I'm testing the app, not you, so nothing you do is wrong. Your questions are saved and sent to Google's AI, so please don't type anything personal. I'll take notes without your name. You can stop at any time. Is that OK?"
+> "Imagine it's your first week at a restaurant called Harbour Spoon. It isn't real. Please think out loud. I'm testing the app, not you, so nothing you do is wrong. Your questions are saved and sent to an AI service run by Cloudflare, so please don't type anything personal. I'll take notes without your name. You can stop at any time. Is that OK?"
 
 ## Tasks
 

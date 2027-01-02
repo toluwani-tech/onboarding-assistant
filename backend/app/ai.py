@@ -2,7 +2,9 @@
 import json
 import logging
 import os
+import re
 import sys
+from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
 from typing import Protocol
@@ -70,23 +72,48 @@ class Writer(Protocol):
     def write(self, question: str, passages: list[Match]) -> Draft: ...
 
 
+# The same shape as Draft, for services that take a JSON schema.
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answered": {"type": "boolean"},
+        "answer": {"type": "string"},
+        "quotes": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "passage": {"type": "integer", "description": "The number of the passage"},
+                "words": {"type": "string", "description": "Words copied exactly from that passage"}},
+            "required": ["passage", "words"], "additionalProperties": False}}},
+    "required": ["answered", "answer", "quotes"], "additionalProperties": False}
+
+
+def _post(client: httpx.Client, url: str, body: dict) -> dict:
+    """Send a request, and turn every failure into a message we can show."""
+    try:
+        reply = client.post(url, json=body)
+    except httpx.HTTPError:
+        raise AIError("The AI service could not be reached. Please try again later") from None
+    if reply.status_code in (429, 503):
+        log.error("AI service busy: %s", reply.text[:300])
+        wait = reply.headers.get("retry-after", "")
+        used_up = "daily free allocation" in reply.text  # Cloudflare says this instead of giving a time
+        raise AIBusy("The AI service is busy, or today's free questions are used up. Please try again later",
+                     86_400 if used_up else int(wait) if wait.isdigit() else 0)
+    if reply.status_code != 200:
+        # For whoever runs the app: a 400, 401 or 403 often means the key is wrong.
+        log.error("AI service error %s: %s", reply.status_code, reply.text[:300])
+        raise AIError("The AI service returned an error. Please try again later")
+    try:
+        return reply.json()
+    except ValueError:
+        raise AIError("The AI gave an unreadable answer. Please try again") from None
+
+
 class GeminiWriter:
     """Google's Interactions API: https://ai.google.dev/api/interactions-api"""
     name = "gemini"
     demo = False
     URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
-    SCHEMA = {
-        "type": "object",
-        "properties": {
-            "answered": {"type": "boolean"},
-            "answer": {"type": "string"},
-            "quotes": {"type": "array", "items": {
-                "type": "object",
-                "properties": {
-                    "passage": {"type": "integer", "description": "The number of the passage"},
-                    "words": {"type": "string", "description": "Words copied exactly from that passage"}},
-                "required": ["passage", "words"]}}},
-        "required": ["answered", "answer", "quotes"]}
 
     def __init__(self, transport: httpx.BaseTransport | None = None) -> None:
         # The key goes in a header, never in the address, because addresses end up in logs.
@@ -95,27 +122,14 @@ class GeminiWriter:
             "x-goog-api-key": os.environ["GEMINI_API_KEY"], "Api-Revision": "2026-05-20"})
 
     def write(self, question: str, passages: list[Match]) -> Draft:
+        body = _post(self._client, self.URL, {
+            "model": self.model,
+            "system_instruction": INSTRUCTIONS,
+            "input": _as_data(question, passages),
+            "response_format": {"type": "text", "mime_type": "application/json", "schema": SCHEMA},
+            "generation_config": {"thinking_level": "medium", "max_output_tokens": 8000},
+            "store": False})  # do not keep the question at Google for later turns
         try:
-            reply = self._client.post(self.URL, json={
-                "model": self.model,
-                "system_instruction": INSTRUCTIONS,
-                "input": _as_data(question, passages),
-                "response_format": {"type": "text", "mime_type": "application/json", "schema": self.SCHEMA},
-                "generation_config": {"thinking_level": "medium", "max_output_tokens": 8000},
-                "store": False})  # do not keep the question at Google for later turns
-        except httpx.HTTPError:
-            raise AIError("The AI service could not be reached. Please try again later") from None
-        if reply.status_code in (429, 503):
-            log.error("AI service busy: %s", reply.text[:300])
-            wait = reply.headers.get("retry-after", "")
-            raise AIBusy("The AI service is busy, or today's free questions are used up. Please try again later",
-                         int(wait) if wait.isdigit() else 0)
-        if reply.status_code != 200:
-            # For whoever runs the app: a 400, 401 or 403 often means the key is wrong.
-            log.error("AI service error %s: %s", reply.status_code, reply.text[:300])
-            raise AIError("The AI service returned an error. Please try again later")
-        try:
-            body = reply.json()
             if body["status"] != "completed":
                 log.error("AI stopped early: %s", body["status"])
                 raise AIError("The AI could not finish an answer. Please try again")
@@ -127,6 +141,52 @@ class GeminiWriter:
         usage = body.get("usage", {})
         log.info("AI used %s tokens in, %s out", usage.get("total_input_tokens"), usage.get("total_output_tokens"))
         return draft
+
+
+class CloudflareWriter:
+    """Open models on Cloudflare: https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/"""
+    name = "cloudflare"
+    demo = False
+    # Open models follow the instructions less closely, so repeat what matters most, and ask for the
+    # proof before the answer: then the answer is written from the proof, and not the other way round.
+    EXTRA = """
+
+Work in this order. First decide whether a passage answers this exact question. If it does, put the sentences \
+that prove it in "quotes", copied word for word: an answer without at least one quote is thrown away. Then write \
+the answer from those quotes only, in your own words, in one to three sentences, with no quotation marks. Never \
+add rules from other situations, and do not work out dates or other numbers yourself."""
+    SCHEMA = SCHEMA | {"properties": {key: SCHEMA["properties"][key] for key in ("answered", "quotes", "answer")}}
+
+    def __init__(self, transport: httpx.BaseTransport | None = None) -> None:
+        account = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
+        if not re.fullmatch(r"[0-9a-f]{32}", account):
+            raise ValueError("CLOUDFLARE_ACCOUNT_ID should be 32 letters and numbers")
+        self.url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions"
+        self.model = os.getenv("AI_MODEL") or "@cf/qwen/qwen3.8-27b"
+        self._client = httpx.Client(timeout=60, transport=transport, headers={
+            "Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN'].strip()}"})
+
+    def write(self, question: str, passages: list[Match]) -> Draft:
+        request = {
+            "model": self.model, "max_tokens": 4000, "temperature": 0, "reasoning_effort": "low",
+            "messages": [{"role": "system", "content": INSTRUCTIONS + self.EXTRA},
+                         {"role": "user", "content": _as_data(question, passages)}],
+            "response_format": {"type": "json_schema", "json_schema": {
+                "name": "draft", "strict": True, "schema": self.SCHEMA}}}
+        for attempt in (1, 2):  # these models do not always keep to the schema, so allow one more try
+            body = _post(self._client, self.url, request)
+            try:
+                choice = body["choices"][0]
+                content = choice["message"]["content"]
+                draft = Draft.model_validate(content) if isinstance(content, dict) else \
+                    Draft.model_validate_json(content)
+            except (KeyError, IndexError, TypeError, ValueError):
+                log.warning("AI answer %s was unreadable: %s", attempt, str(body)[:300])
+                continue
+            usage = body.get("usage") or {}
+            log.info("AI used %s tokens in, %s out", usage.get("prompt_tokens"), usage.get("completion_tokens"))
+            return draft
+        raise AIError("The AI gave an unreadable answer. Please try again")
 
 
 class ClaudeWriter:
@@ -191,8 +251,19 @@ def _use_stand_ins_if_blocked() -> None:
                 sys.path.insert(0, folder)
 
 
+def choose_provider(settings: Mapping[str, str]) -> str:
+    """AI_PROVIDER decides. Without it, the first service that has a key."""
+    if chosen := settings.get("AI_PROVIDER"):
+        return chosen
+    keys = {"gemini": "GEMINI_API_KEY", "cloudflare": "CLOUDFLARE_API_TOKEN", "claude": "ANTHROPIC_API_KEY"}
+    return next((name for name, key in keys.items() if settings.get(key)), "demo")
+
+
 @lru_cache
 def get_writer() -> Writer:
-    if os.getenv("GEMINI_API_KEY"):
-        return GeminiWriter()
-    return ClaudeWriter() if os.getenv("ANTHROPIC_API_KEY") else DemoWriter()
+    """Fails if the chosen service's settings are missing, so that a wrong setup is noticed at once."""
+    writers = {w.name: w for w in (GeminiWriter, CloudflareWriter, ClaudeWriter, DemoWriter)}
+    provider = choose_provider(os.environ)
+    if provider not in writers:
+        raise ValueError(f"AI_PROVIDER should be one of: {', '.join(writers)}")
+    return writers[provider]()

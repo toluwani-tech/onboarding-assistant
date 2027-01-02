@@ -18,7 +18,7 @@ def test_only_our_own_website_may_call_the_backend(api, login):
 
 
 def test_health_needs_no_sign_in(api):
-    assert api.get("/api/health").json() == {"ok": True}
+    assert api.get("/api/health").json() == {"ok": True, "ai": "demo"}
 
 
 def test_the_daily_limits(ask, admin, monkeypatch):

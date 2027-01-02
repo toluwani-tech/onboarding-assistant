@@ -1,8 +1,22 @@
 # How the answers are tested
 
-The scores are in the [README](../README.md#test-results). Every reply is in [`tests/results/`](../tests/results/).
+The scores are in the [README](../README.md#test-results). Every reply from Qwen (`cloudflare` files) and Gemini is in [`tests/results/`](../tests/results/).
 
-## What the scores mean
+## Choosing the AI model
+
+Six models were tried in December 2026. Three were tested on both question sets:
+
+- **Qwen 3.8 27B (Cloudflare), used now.** Its two misses on fresh questions are harmless: "Is there a place to lock up my bicycle?" went to a manager although a saved answer existed, and "Can I take my uniform home?" was answered from the uniform rules.
+- **Gemini 3.5 Flash-Lite.** About as good, and faster. Its free tier may not be offered to testers in Finland.
+- **gpt-oss-120b (Cloudflare), rejected.** It gave wrong fire-safety advice, and sent an allergic reaction to a manager instead of saying "call 112".
+
+Qwen without its "thinking" step was no better on slow moments, got 22 of 26, and missed the allergic reaction, so that step stays on.
+
+Gemma 4 took over 30 seconds and often returned nothing. Mistral Small 3.1 and Llama 3.3 often gave no proof for their answers.
+
+A difference of one point does not show that one model is better. The fresh questions were also used to compare the models, so they are less fresh than they were.
+
+## What the Gemini scores mean
 
 The three misses on fresh questions:
 

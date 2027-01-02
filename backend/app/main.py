@@ -23,7 +23,9 @@ from .respond import DailyLimitReached, TooManyWaiting, respond, send
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    issuer()  # stop at once if SUPABASE_URL is missing
+    # Stop at once if a setting is missing. The hosting service then keeps the previous version running.
+    issuer()
+    get_writer()
     with ConnectionPool(os.environ["APP_DATABASE_URL"], kwargs=OPTIONS, min_size=1, max_size=5,
                         configure=register_vector) as pool:
         app.state.pool = pool
@@ -38,8 +40,8 @@ app.add_middleware(CORSMiddleware, allow_origins=[o for o in [os.getenv("WEB_ORI
 
 @app.get("/api/health")
 def health():
-    """For the hosting service, and to wake a sleeping server. Says nothing about the data."""
-    return {"ok": True}
+    """For the hosting service, and to wake a sleeping server. Names the AI service, and says nothing about the data."""
+    return {"ok": True, "ai": get_writer().name}
 
 
 Person = Annotated[dict, Depends(signed_in)]

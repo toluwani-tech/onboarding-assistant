@@ -16,6 +16,7 @@ from dotenv import dotenv_values
 
 BACKEND = Path(__file__).parents[1]
 sys.path.insert(0, str(BACKEND))
+from app.ai import choose_provider  # noqa: E402
 from app.database import LOCAL_ADMIN_URL, LOCAL_APP_URL, ROOT, connect, migrate  # noqa: E402
 from app.documents import load  # noqa: E402
 from app.people import set_role  # noqa: E402
@@ -73,8 +74,7 @@ def main() -> None:
         running.append(subprocess.Popen([*web, "8100", "app.main:app"], cwd=BACKEND, env=env))
         running.append(subprocess.Popen([node, "node_modules/vite/bin/vite.js", "--logLevel", "warn"],
                                         cwd=ROOT / "frontend", env=env))
-        print("Answers come from", "Gemini" if env.get("GEMINI_API_KEY") else
-              "Claude" if env.get("ANTHROPIC_API_KEY") else "the demo writer (no API key)")
+        print("Answers come from", choose_provider(env))
         print("Ready: http://localhost:5174   Stop: Ctrl+C\n"
               "Demo passwords: backend/.data/demo-accounts.json", flush=True)
         while all(p.poll() is None for p in running):

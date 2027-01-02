@@ -1,6 +1,6 @@
 # Putting the app online
 
-**Done on Dec 29, 2026**, except part 3: the live app still uses Gemini's free tier, so only the owner's own accounts exist. Do part 3 before anyone else in the EEA, Switzerland or the UK gets an account.
+**Done on Dec 29, 2026.** On Dec 31 the AI was changed from Gemini to Cloudflare, because Google's free tier may not be used for an app offered to people in the EEA, Switzerland or the UK.
 
 Do the parts in order. Website buttons change over time, so a label may differ a little. Never put a password or key in Git, a chat or a screenshot.
 
@@ -10,7 +10,7 @@ Do the parts in order. Website buttons change over time, so a label may differ a
 | Logins and database | Supabase | Free plan. It may pause after about a week without use; you can wake it on their website |
 | Backend | Render | Free plan. It sleeps after 15 minutes without use, and waking takes about a minute |
 | Web page | Cloudflare | Free plan |
-| AI answers | Google Gemini, **paid** | A small amount per question. Google's terms allow only the paid service for users in Finland |
+| AI answers | Cloudflare Workers AI | Free allowance of 10,000 "neurons" a day, about 75 questions |
 
 ## 1. GitHub
 
@@ -37,10 +37,11 @@ Do the parts in order. Website buttons change over time, so a label may differ a
    python scripts/set_role.py --online tester1@example.com "Tester 1" employee
    ```
 
-## 3. Gemini billing
+## 3. AI service
 
-1. In Google AI Studio, turn on billing for the project and set a low monthly spending limit.
-2. Create a new key for the live app, so you can replace it without touching your own computer.
+In the Cloudflare dashboard, open **Workers AI > Use REST API**. Create a Workers AI API token and copy the Account ID. Make a separate token for the live app, so you can replace it without touching your own computer.
+
+To use Gemini instead, turn on billing in Google AI Studio first if anyone in the EEA, Switzerland or the UK will use the app, and set a low monthly spending limit.
 
 ## 4. Render
 
@@ -48,9 +49,11 @@ Do the parts in order. Website buttons change over time, so a label may differ a
 2. Fill in:
    - `SUPABASE_URL`: `https://YOURPROJECT.supabase.co`
    - `APP_DATABASE_URL`: from `backend/.env.online`. **Not** the admin address, which skips every rule
-   - `GEMINI_API_KEY`: the new key
+   - `AI_PROVIDER`: `cloudflare`
+   - `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`: from part 3
+   - `GEMINI_API_KEY`: only needed if you choose `gemini`
    - `WEB_ORIGIN`: `https://example.invalid` for now
-3. When it is live, open `/api/health` at its address. It should say `{"ok":true}`.
+3. When it is live, open `/api/health` at its address. It should say `"ok":true`, and which AI service is used.
 
 ## 5. Cloudflare
 
@@ -69,7 +72,8 @@ Every line must say OK. Then sign in as an employee and ask "How much do shift l
 
 ## If something goes wrong
 
-- **Stop all costs:** delete the live Gemini key in Google AI Studio. The app then shows an error instead of answers.
+- **Stop all costs:** delete the Workers AI token in the Cloudflare dashboard. The app then shows an error instead of answers.
 - **A key or password leaked:** replace it at the service, then update it on Render.
 - **The page says "No connection":** `WEB_ORIGIN` on Render probably differs from the website's address.
-- **Limits:** 40 questions per person and 200 in total each day. Change them on Render.
+- **Limits:** 30 questions per person and 75 in total each day. Change them on Render.
+- **Bad or missing AI answers after a change:** set `AI_PROVIDER` on Render back to the service that worked.

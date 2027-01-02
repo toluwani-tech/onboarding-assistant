@@ -36,7 +36,8 @@ NAMES = {"covered": "Answered by a staff document", "not_covered": "Not in any d
 
 
 def contains(text: str, words: str) -> bool:
-    return re.search(rf"(?<!\w){re.escape(words.lower())}", text.lower()) is not None
+    text = re.sub(r"\s+", " ", text.lower())  # some models use unusual spaces, as in "31 March"
+    return re.search(rf"(?<!\w){re.escape(words.lower())}", text) is not None
 
 
 def mark(q: dict, reply: dict, saved_id: str | None) -> str:
@@ -74,7 +75,7 @@ class Patient:
         self.asked = 0
 
     def write(self, question, passages):
-        parts = [self.model, INSTRUCTIONS, question, *(p.content for p in passages)]
+        parts = [self.model, INSTRUCTIONS + getattr(self.writer, "EXTRA", ""), question, *(p.content for p in passages)]
         key = hashlib.sha256("\0".join(parts).encode()).hexdigest()
         if key not in self.drafts:
             self.drafts[key] = self.ask(question, passages).model_dump()

@@ -14,9 +14,17 @@ services:
         sync: false
       - key: WEB_ORIGIN
         sync: false
+      # cloudflare or gemini. Changing it back is the quickest way to undo a switch.
+      - key: AI_PROVIDER
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
+      # Cloudflare's free allowance is about 75 questions a day.
       - key: QUESTIONS_PER_PERSON
-        value: "40"
+        value: "30"
       - key: QUESTIONS_PER_DAY
-        value: "200"
+        value: "75"

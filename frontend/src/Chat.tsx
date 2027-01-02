@@ -61,7 +61,7 @@ export function Chat({ onSent }: { onSent: () => void }) {
             <article key={t.id}>
               <h2>{t.question}</h2>
               {t.error && <p role="alert">{t.error}</p>}
-              {!t.reply && !t.error && <p className="soft">Looking through the documents…</p>}
+              {!t.reply && !t.error && <Working />}
               {t.reply?.kind === 'sent' && (
                 <p>I couldn't find an answer to this, so I sent your question to a manager. The reply will appear in My questions.</p>
               )}
@@ -108,4 +108,13 @@ export function Chat({ onSent }: { onSent: () => void }) {
       {open && <DocumentPanel key={open.document_id + open.section} source={open} onClose={() => setOpen(null)} />}
     </div>
   )
+}
+
+function Working() {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 8000)
+    return () => clearTimeout(timer)
+  }, [])
+  return <p className="soft">{slow ? 'Still working on it. Some answers take up to a minute…' : 'Looking through the documents…'}</p>
 }

@@ -27,7 +27,7 @@ The restaurant in the demo, Harbour Spoon, is invented. So are its rules, pay an
 flowchart LR
   A[Web page<br>React, Cloudflare] <--> B[Backend<br>FastAPI, Render]
   B <--> C[(Database and logins<br>Supabase, pgvector)]
-  B <--> D[AI model<br>Gemini]
+  B <--> D[AI model<br>Qwen on Cloudflare]
   A -. sign in .-> C
 ```
 
@@ -42,20 +42,24 @@ flowchart LR
 
 ## Test results
 
-28 December 2026, with Gemini 3.5 Flash-Lite.
+December 2026. The live app uses Qwen 3.8 on Cloudflare Workers AI. The demo video was made with Gemini.
 
-| | 30 main questions | 26 fresh questions | Fresh, without AI |
-|---|---|---|---|
-| Answered by a staff document | 16 of 16 | 11 of 12 | 8 of 12 |
-| Not in any document | 5 of 5 | 5 of 5 | 3 of 5 |
-| Manager-only information | 5 of 5 | 5 of 5 | 0 of 5 |
-| Repeats and lookalikes | 4 of 4 | 2 of 4 | 0 of 4 |
-| **Total** | **30 of 30** | **23 of 26** | **11 of 26** |
-| Private information shown to an employee | 0 times | 0 times | 0 times |
+| 26 fresh questions | **Qwen 3.8 (live)** | Gemini 3.5 Flash-Lite | gpt-oss-120b | No AI |
+|---|---|---|---|---|
+| Answered by a staff document | 12 of 12 | 11 of 12 | 11 of 12 | 8 of 12 |
+| Not in any document | 5 of 5 | 5 of 5 | 5 of 5 | 3 of 5 |
+| Manager-only information | 5 of 5 | 5 of 5 | 4 of 5 | 0 of 5 |
+| Repeats and lookalikes | 2 of 4 | 2 of 4 | 1 of 4 | 0 of 4 |
+| **Total** | **24 of 26** | **23 of 26** | **21 of 26** | **11 of 26** |
+| Private information shown to an employee | 0 times | 0 times | 0 times | 0 times |
 
-**23 of 26 is the fair score**, because the main questions were also used to improve the app. [What went wrong, and how it is tested](docs/TESTING.md).
+On the 30 main questions, which were also used to improve the app, Qwen got 29 right and Gemini 30.
 
-In addition, 126 automated tests run on every change. They include forged logins, employees trying to make themselves managers, and invented quotes.
+**Reading the answers mattered more than the score.** gpt-oss-120b was only two points behind Gemini, but it told an employee to take their belongings with them in an emergency. The fire rule says the opposite. The automatic check did not catch it, because the quoted words were real. That model was rejected.
+
+[What went wrong, and how it is tested](docs/TESTING.md).
+
+In addition, 134 automated tests run on every change. They include forged logins, employees trying to make themselves managers, and invented quotes.
 
 ## Known limits
 
@@ -84,14 +88,16 @@ To run the tests, use a second window: `python -m pytest` in `backend`, and `npm
 
 Without an API key the app runs in **demo mode**. It repeats the closest passage, or says it doesn't know when no passage is similar enough. It cannot judge whether a passage really answers the question, so it makes mistakes.
 
-For real answers, copy `backend/.env.example` to `backend/.env`, add one key and start again. The question and the five closest passages are then sent to that company.
+For real answers, copy `backend/.env.example` to `backend/.env`, fill in one service and start again. The question and the five closest passages are then sent to that company.
 
-| | Google Gemini | Anthropic Claude |
-|---|---|---|
-| Setting | `GEMINI_API_KEY` | `ANTHROPIC_API_KEY` |
-| Default model | Gemini 3.5 Flash-Lite | Claude Opus 5.6 |
-| Price | Free tier, with limits. When tested: 15 questions a minute. The stronger Gemini Helium allowed only 20 a day | A small amount per question |
-| Good to know | Google's [terms](https://ai.google.dev/gemini-api/terms) allow only the **paid** service when an app is made available to users in the EEA, Switzerland or the UK. The free tier is for developing and testing it yourself. | Needs 30-day data retention. If it declines a question by mistake, another Claude model may answer |
+| | Cloudflare Workers AI | Google Gemini | Anthropic Claude |
+|---|---|---|---|
+| Settings | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | `GEMINI_API_KEY` | `ANTHROPIC_API_KEY` |
+| Default model | Qwen 3.8 27B | Gemini 3.5 Flash-Lite | Claude Opus 5.6 |
+| Price | Free allowance, about 75 questions a day | Free tier, 15 questions a minute when tested | A small amount per question |
+| Good to know | About 5 seconds an answer, sometimes much longer | Google's [terms](https://ai.google.dev/gemini-api/terms) allow only the **paid** service when an app is offered to people in the EEA, Switzerland or the UK | Not tested with real answers. Needs 30-day data retention |
+
+With more than one key, `AI_PROVIDER` decides: `cloudflare`, `gemini`, `claude` or `demo`.
 
 ## Where things are
 

@@ -100,4 +100,4 @@ Email notices, uploading documents through the app, more than one company, and m
 
 ## Still to choose
 
-Nothing. Decided on Dec 28, 2026: Render hosts the backend (the free plan sleeps after 15 minutes), and Gemini 3.5 Flash-Lite writes the answers.
+Nothing. Decided on Dec 28, 2026: Render hosts the backend (the free plan sleeps after 15 minutes), and Gemini 3.5 Flash-Lite writes the answers. Changed on Dec 31, 2026: Qwen 3.8 on Cloudflare writes them, because Google's free tier may not be offered to testers in Finland.

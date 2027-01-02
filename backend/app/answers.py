@@ -33,7 +33,7 @@ def _plain(text: str) -> str:
     """Ignore differences that do not change the meaning: layout, bold marks, capitals and curly quotes."""
     text = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", text, flags=re.MULTILINE)  # "- " and "1. " in lists
     text = re.sub(r"(?<=[.!?:])\s+(?:-|\d{1,2}\.)\s+", " ", text)  # the same when a list is copied on one line
-    text = text.replace("**", "").replace("|", " ").replace("\u2019", "'")
+    text = text.replace("**", "").replace("|", " ").replace("\u2019", "'").replace("\u2011", "-")
     text = text.replace("\u201c", '"').replace("\u201d", '"')
     return re.sub(r"\s+", " ", text).strip().lower()
 
@@ -52,7 +52,7 @@ def problem_with(draft: Draft, question: str, passages: list[Match]) -> str | No
     for quote in draft.quotes:
         if not 1 <= quote.passage <= len(passages):
             return "names a passage that does not exist"
-        words = _plain(quote.words).strip(" .\u2026")
+        words = _plain(quote.words).strip(" .\"'\u2026")  # dots or quote marks around it
         if len(words) < 8 or words not in _plain(passages[quote.passage - 1].content):
             return "quotes words that are not in the passage"
     proof = " ".join(passages[q.passage - 1].content for q in draft.quotes)

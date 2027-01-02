@@ -8,6 +8,7 @@ from app.ai import (
     AIBusy,
     AIError,
     ClaudeWriter,
+    CloudflareWriter,
     DemoWriter,
     Draft,
     GeminiWriter,
@@ -62,7 +63,7 @@ def test_unproven_answers_are_held_back(writer):
     ("Call at least three hours before.", "Call the restaurant at least three hours before your shift..."),
     ("Check the folder, then ask the chef.", "Check the dish in the folder. Ask the chef to confirm."),
     ("Check the folder, then ask the chef.", "1. Check the dish in the folder. 2. Ask the chef to confirm."),
-    ("Yes, 1 plain ring.", "one plain ring"),
+    ("Yes, 1 plain ring.", '"one plain ring."'),
     ("Shift leaders earn 15.60 euros.", "Shift leader 15.60 euros"),
 ], ids=["digit for a word", "dots at the end", "across list items", "numbered list on one line",
         "1 for one", "from a table"])
@@ -184,11 +185,79 @@ def test_gemini_failures_become_clear_errors(monkeypatch, reply, status, error):
     assert "secret detail" not in str(caught.value)
 
 
-@pytest.mark.parametrize("keys, name", [({}, "demo"), ({"GEMINI_API_KEY": "x"}, "gemini"),
-                                        ({"ANTHROPIC_API_KEY": "x"}, "claude"),
-                                        ({"GEMINI_API_KEY": "x", "ANTHROPIC_API_KEY": "x"}, "gemini")])
-def test_the_key_decides_which_ai_is_used(monkeypatch, keys, name):
-    for key in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY"):
+def cloudflare(monkeypatch, *replies):
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "0123456789abcdef" * 2)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "test-token")
+    monkeypatch.delenv("AI_MODEL", raising=False)
+    sent, left = [], list(replies)
+
+    def handle(request):
+        sent.append(request)
+        content, status = left.pop(0)
+        return httpx.Response(status, json=content)
+    return CloudflareWriter(httpx.MockTransport(handle)), sent
+
+
+def choice(content):
+    return {"choices": [{"message": {"content": content}}]}, 200
+
+
+def test_cloudflare_request_and_reply(monkeypatch):
+    writer, sent = cloudflare(monkeypatch, choice(GOOD), choice(json.loads(GOOD)))
+    for _ in range(2):  # as text, and as ready-made JSON
+        assert writer.write("When?", PASSAGES).quotes[0].words == "Call the restaurant"
+    body = json.loads(sent[0].content)
+    assert json.loads(body["messages"][1]["content"])["question"] == "When?"
+    assert sent[0].headers["authorization"] == "Bearer test-token" and "test-token" not in str(sent[0].url)
+    assert set(body["response_format"]["json_schema"]["schema"]["required"]) == set(Draft.model_fields)
+
+
+def test_cloudflare_gets_one_more_try_after_an_unreadable_answer(monkeypatch):
+    writer, sent = cloudflare(monkeypatch, choice("not json"), choice(GOOD))
+    assert writer.write("When?", PASSAGES).answered and len(sent) == 2
+    writer, sent = cloudflare(monkeypatch, choice("not json"), choice(None), choice(GOOD))
+    with pytest.raises(AIError):
+        writer.write("When?", PASSAGES)
+    assert len(sent) == 2
+
+
+def test_cloudflare_says_when_the_free_allowance_is_used_up(monkeypatch):
+    message = "You have used up your daily free allocation of 10,000 neurons."
+    writer, _ = cloudflare(monkeypatch, ({"errors": [{"code": 3036, "message": message}]}, 429))
+    with pytest.raises(AIBusy) as busy:
+        writer.write("When?", PASSAGES)
+    assert busy.value.wait_seconds > 3600
+
+
+@pytest.mark.parametrize("settings, error", [
+    ({"AI_PROVIDER": "cloudflare"}, KeyError), ({"AI_PROVIDER": "typo"}, ValueError)])
+def test_the_app_does_not_start_with_a_wrong_setup(monkeypatch, settings, error):
+    for key in KEYS + ("CLOUDFLARE_ACCOUNT_ID",):
+        monkeypatch.delenv(key, raising=False)
+    for key, value in settings.items():
+        monkeypatch.setenv(key, value)
+    with pytest.raises(error):
+        get_writer.__wrapped__()
+
+
+def test_a_wrong_account_id_is_refused(monkeypatch):
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "../other")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "x")
+    with pytest.raises(ValueError, match="32 letters"):
+        CloudflareWriter()
+
+
+KEYS = ("GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN", "ANTHROPIC_API_KEY", "AI_PROVIDER")
+
+
+@pytest.mark.parametrize("keys, name", [
+    ({}, "demo"), ({"GEMINI_API_KEY": "x"}, "gemini"), ({"ANTHROPIC_API_KEY": "x"}, "claude"),
+    ({"CLOUDFLARE_API_TOKEN": "x"}, "cloudflare"),
+    ({"GEMINI_API_KEY": "x", "ANTHROPIC_API_KEY": "x", "CLOUDFLARE_API_TOKEN": "x"}, "gemini"),
+    ({"GEMINI_API_KEY": "x", "CLOUDFLARE_API_TOKEN": "x", "AI_PROVIDER": "cloudflare"}, "cloudflare")])
+def test_the_settings_decide_which_ai_is_used(monkeypatch, keys, name):
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "0" * 32)
+    for key in KEYS:
         monkeypatch.delenv(key, raising=False)
     for key, value in keys.items():
         monkeypatch.setenv(key, value)
